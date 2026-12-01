@@ -1,0 +1,23 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "io.github.nagata1634.koma.health",
+    "Name": "Koma Health",
+    "Name[ja]": "コマの調子",
+    "Description": "Battery and CPU temperature",
+    "Description[ja]": "バッテリーと CPU の温度",
+    "Icon": "battery-profile-balanced",
+    "Category": "System Information",
+    "License": "MIT",
+    "Version": "0.1"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Koma": {
+    "version": 1,
+    "sizes": [
+      "2x1",
+      "2x2",
+      "4x2"
+    ]
+  }
+}
