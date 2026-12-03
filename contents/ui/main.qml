@@ -7,6 +7,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PC
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+import "code/core.js" as Core
 
 PlasmoidItem {
     id: root
@@ -40,22 +41,24 @@ PlasmoidItem {
         }
     }
 
+    // 絵と数字を横に並べ、上下の真ん中にそろえる
     component Gauge: Item {
         id: gauge
         property string icon
         property string value
         property string note
         property bool warn: false
-        readonly property bool narrow: width < Kirigami.Units.gridUnit * 8
+        readonly property real side: Math.max(Kirigami.Units.iconSizes.small, Math.min(height * 0.7, width * 0.3, Kirigami.Units.gridUnit * 3.5))
         RowLayout {
-            anchors.fill: parent
-            spacing: Kirigami.Units.smallSpacing
-            Kirigami.Icon { source: gauge.icon; Layout.fillHeight: true; Layout.preferredWidth: Math.min(gauge.height, gauge.width * (gauge.narrow ? 0.28 : 0.35)); Layout.maximumHeight: Kirigami.Units.gridUnit * 4; color: gauge.warn ? Kirigami.Theme.negativeTextColor : "transparent" }
+            anchors.centerIn: parent
+            width: Math.min(parent.width, implicitWidth)
+            spacing: Kirigami.Units.smallSpacing * 2
+            Kirigami.Icon { source: gauge.icon; Layout.preferredWidth: gauge.side; Layout.preferredHeight: gauge.side; Layout.alignment: Qt.AlignVCenter }
             ColumnLayout {
-                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignVCenter
                 spacing: 0
-                PC.Label { Layout.fillWidth: true; Layout.fillHeight: true; text: gauge.value; font.pixelSize: 36; minimumPixelSize: 13; fontSizeMode: Text.Fit; font.weight: Font.DemiBold; verticalAlignment: gauge.note && !gauge.narrow ? Text.AlignBottom : Text.AlignVCenter; color: gauge.warn ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.textColor }
-                PC.Label { Layout.fillWidth: true; visible: gauge.note !== "" && !gauge.narrow && gauge.height > Kirigami.Units.gridUnit * 3; text: gauge.note; elide: Text.ElideRight; font: Kirigami.Theme.smallFont; opacity: 0.75 }
+                PC.Label { text: gauge.value; font.pixelSize: Math.round(gauge.side * 0.8); font.weight: Font.DemiBold; color: gauge.warn ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.textColor }
+                PC.Label { visible: gauge.note !== "" && gauge.height > Kirigami.Units.gridUnit * 3; text: gauge.note; font: Kirigami.Theme.smallFont; opacity: 0.75 }
             }
         }
     }
@@ -67,15 +70,22 @@ PlasmoidItem {
         Layout.preferredHeight: gu * 6
         Layout.minimumWidth: gu * 6
         Layout.minimumHeight: gu * 3
-        readonly property bool big: height >= gu * 8
+        // 大きさは 5 種（大・最大は無し: 出すものが少なく空白だらけになる）。最小・小=電池と温度だけ / 中=横に並べて温度の線 / 横長=左に電池と温度・右に線 / 縦長=上下に並べて線と機器の電池
+        readonly property string size: Core.sizeName(width, height)
+        readonly property bool big: size !== "small" && size !== "tiny"
         PC.Label { anchors.centerIn: parent; visible: !root.main && root.cpu < 0; text: i18n("読める値がありません") }
-        ColumnLayout {
+        GridLayout {
             anchors.fill: parent
             anchors.margins: Kirigami.Units.smallSpacing * 2
-            spacing: Kirigami.Units.smallSpacing
+            columns: full.size === "wide" ? 2 : 1 // 横長は右に温度の線
+            rowSpacing: Kirigami.Units.smallSpacing
+            columnSpacing: Kirigami.Units.largeSpacing * 2
             GridLayout {
                 Layout.fillWidth: true; Layout.fillHeight: true
-                columns: 2
+                Layout.preferredWidth: 1
+                // 横より縦に長い駒では、電池と温度を上下に並べる（2026-12-02 本人）
+                columns: full.size === "medium" || full.size === "wide" ? 2 : 1 // 最小・小・縦長は上下に並べる
+                rowSpacing: 0
                 Gauge {
                     visible: !!root.main
                     Layout.fillWidth: true; Layout.fillHeight: true
@@ -87,7 +97,7 @@ PlasmoidItem {
                 Gauge {
                     visible: root.cpu >= 0
                     Layout.fillWidth: true; Layout.fillHeight: true
-                    icon: "cpu"
+                    icon: root.hot ? "temperature-warm" : "temperature-normal"
                     value: root.cpu + "°"
                     note: i18n("CPU の温度")
                     warn: root.hot
@@ -97,12 +107,15 @@ PlasmoidItem {
                 id: graph
                 visible: full.big && root.history.length > 1
                 Layout.fillWidth: true
-                Layout.preferredHeight: full.height * 0.28
+                Layout.preferredWidth: 1
+                Layout.fillHeight: full.size === "wide"
+                Layout.preferredHeight: full.size === "wide" ? -1 : full.height * 0.28
                 property var line: root.history
                 property color ink: root.hot ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.highlightColor
                 onLineChanged: requestPaint()
                 onInkChanged: requestPaint()
                 onWidthChanged: requestPaint()
+                onHeightChanged: requestPaint()
                 onPaint: {
                     const c = getContext("2d")
                     c.reset()
@@ -114,7 +127,8 @@ PlasmoidItem {
                 }
             }
             PC.Label {
-                visible: full.big && root.devices.length > 0
+                visible: (full.size === "large" || full.size === "tall") && root.devices.length > 0
+                Layout.columnSpan: 2
                 Layout.fillWidth: true
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
