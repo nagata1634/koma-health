@@ -7,6 +7,10 @@ Battery, CPU temperature and load, memory use, free disk space and network speed
 
 ![Koma Health](store/gallery.png)
 
+Every size (columns × rows on the koma grid):
+
+![Every size](store/sizes/sizes.png)
+
 Sizes on the koma grid: 1×1, 2×2, 4×2, 6×2, 2×4, 4×4 (columns × rows). Small sizes show battery and temperature,
 4×2 four values, 6×2 and 2×4 all six, 4×4 all six plus a graph of temperature and load over the last 15 minutes. On a normal desktop, resize it freely.
 
@@ -46,6 +50,8 @@ License: MIT. A hobby project; replies may be slow.
 電池・CPU の温度と使用率・メモリの使用・ディスクの空き・ネットの速さ。PC の中から読むだけで、どこにも送りません。
 
 koma のマス目での大きさ: 1×1, 2×2, 4×2, 6×2, 2×4, 4×4（列×行）。小さい大きさは電池と温度、4×2 は 4 つ、6×2・2×4 は 6 つ全部、4×4 は 6 つと、この 15 分の温度と使用率の線。普通のデスクトップでは自由な大きさで使えます。
+
+![大きさごとの見え方](store/sizes/sizes.png)
 
 - CPU の温度は `coretemp`・`k10temp`・`zenpower`・`cpu_thermal`・`thinkpad` の最初に見つかったもの
 - ディスク: 自分のフォルダ（ホーム）のある場所（Fedora Atomic などでは / が読み取り専用で常に満杯のため）
