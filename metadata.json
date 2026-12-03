@@ -4,16 +4,23 @@
     "Id": "io.github.nagata1634.koma.health",
     "Name": "Koma Health",
     "Name[ja]": "コマの調子",
-    "Description": "Battery and CPU temperature",
-    "Description[ja]": "バッテリーと CPU の温度",
+    "Description": "Battery, CPU temperature and load, memory, disk space and network speed",
+    "Description[ja]": "電池・CPU の温度と使用率・メモリ・ディスクの空き・ネットの速さ",
     "Icon": "battery-profile-balanced",
     "Category": "System Information",
     "License": "MIT",
-    "Version": "1.0"
+    "Version": "1.1"
   },
   "X-Plasma-API-Minimum-Version": "6.0",
   "X-Koma": {
     "version": 1,
-    "sizes": ["2x2", "1x1", "4x2", "6x2", "2x4"]
+    "sizes": [
+      "2x2",
+      "1x1",
+      "4x2",
+      "6x2",
+      "2x4",
+      "4x4"
+    ]
   }
 }
