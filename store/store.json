@@ -3,8 +3,8 @@
   "gallery": [
     "store/sizes/sizes.png",
     "store/sizes/4x4.png",
-    "store/sizes/4x2.png",
     "store/sizes/6x2.png",
-    "store/sizes/2x2.png"
+    "store/sizes/4x2.png",
+    "store/sizes/2x4.png"
   ]
 }
