@@ -1,0 +1,15 @@
+Battery, CPU temperature and load, memory use, free disk space and network speed, read from the PC itself. Nothing is sent anywhere.
+
+Made for koma, a grid desktop for KDE Plasma 6: https://store.kde.org/p/2383378 — it also works on its own as an ordinary widget.
+
+Sizes on the koma grid: 1×1, 2×2 (battery and temperature), 4×2 (four values), 6×2 and 2×4 (all six), 4×4 (all six plus a graph of temperature and load over the last 15 minutes). The first picture shows every size.
+
+- CPU temperature from coretemp, k10temp, zenpower, cpu_thermal or thinkpad (first found).
+- Disk: the file system of your home folder (on Fedora Atomic and similar, / is read-only and always full).
+- Network: real network devices only (VPNs and container bridges would count the same traffic twice).
+- Settings: when to warn — hot (default 85 °C) and low battery (default 20 %).
+
+Source: https://github.com/nagata1634/koma-health
+
+日本語
+koma（マス目のデスクトップ）のための駒。電池・CPU の温度と使用率・メモリの使用・ディスクの空き・ネットの速さを、PC の中から読むだけでどこにも送りません。4×4 では 15 分の温度と使用率の線も出します。koma が無くても普通のウィジェットとして動きます。
